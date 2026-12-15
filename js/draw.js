@@ -1,5 +1,6 @@
 let population;
 let showBestOnly = false;
+let showBestOnlyAlive = false;
 
 function setup() {
     //self explanatory, sets it up
@@ -27,7 +28,7 @@ function draw() {
     // draw everything
     if (showBestOnly && population.bestSnake) {
         let bestSnake = population.snakes.reduce((best, s) => {
-            return (!best || s.fitness > best.fitness) ? s : best;
+            return (!best || s.fitness > best.fitness) && (showBestOnlyAlive ? s.alive : true) ? s : best;
         }, null);
         if (bestSnake) bestSnake.draw();
     } else {
@@ -62,16 +63,19 @@ function drawOverlay() {
     text("Alive: " + alive, 10, 30);
     text("Best Fitness: " + floor(bestFitness), 10, 50);
     text("Best Apples: " + bestScore, 10, 70);
-    text("Show Best Alive Only (B): " + (showBestOnly ? "ON" : "OFF"), 10, 90);
-    text("Hunger: " + starvation + " / " + minFood, 10, 110);
-    text("Save Best (S) | Load Best (L) | Kill remaining(D)", 10, 130);
-    text("Increase Population (I) | Lower Population (O) (Shift for faster)", 10, 150);
+    text("Show Best Only (B): " + (showBestOnly ? "ON" : "OFF"), 10, 90);
+    text("Show Best Alive Only(V): " + (showBestOnlyAlive ? "ON" : "OFF"), 10, 110);
+    text("Hunger: " + starvation + " / " + minFood, 10, 130);
+    text("Save Best (S) | Load Best (L) | Kill remaining(D)", 10, 150);
+    text("Increase Population (I) | Lower Population (O) (Shift for faster)", 10, 170);
 }
 
 function keyPressed() {
     //check for keys being pressed
     if (key === 'b' || key === 'B') {
         showBestOnly = !showBestOnly;
+    } else if (key === 'v' || key === 'V') {
+        showBestOnlyAlive = !showBestOnlyAlive;
     } else if (key === 's' || key === 'S') {
         population.saveBest();
     } else if (key === 'l' || key === 'L') {
