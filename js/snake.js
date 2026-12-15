@@ -36,7 +36,7 @@ class SnakeAI {
         this.checkDeath();
         
         if (this.dead) {
-            this.fitness -= 25 * alive;
+            this.fitness -= 5 * alive;
             return;
         }
 
@@ -46,16 +46,13 @@ class SnakeAI {
             let newDistance = this.getFoodDistance();
 
             if (newDistance < previousDistance) {
-                this.fitness += 1.5;
-            } else if (newDistance > previousDistance) {
-                this.fitness -= 1.5;
-            } else {
-                this.fitness -= 0.4;
-            }
+                this.fitness += 0.05;
+            } else if (newDistance >= previousDistance) {
+                this.fitness -= 0.05;
         }
 
         this.fitness -= 0.05;
-        this.fitness -= 0.75 * this.getHungerRatio();
+        this.fitness -= 0.05 * this.getHungerRatio();
     }
 
     applyAction(action) {
