@@ -150,7 +150,6 @@ class SnakeAI {
         return constrain(this.stepsSinceFood / this.maxStepsWithoutFood, 0, 1);
     }
 
-    // 🔥 29 INPUT SYSTEM
     getInputs() {
         //record the 29 inputs
         let dirs = [
