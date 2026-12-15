@@ -27,7 +27,7 @@ function draw() {
     // draw everything
     if (showBestOnly && population.bestSnake) {
         let bestSnake = population.snakes.reduce((best, s) => {
-            return (!best || s.fitness > best.fitness) && !s.dead ? s : best;
+            return (!best || s.fitness > best.fitness) ? s : best;
         }, null);
         if (bestSnake) bestSnake.draw();
     } else {
