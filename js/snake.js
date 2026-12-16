@@ -49,6 +49,7 @@ class SnakeAI {
                 this.fitness += 0.05;
             } else if (newDistance >= previousDistance) {
                 this.fitness -= 0.05;
+            }
         }
 
         this.fitness -= 0.05;
